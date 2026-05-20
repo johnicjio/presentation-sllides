@@ -1,0 +1,217 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1 class="page-title">
+            User Dashboard
+        </h1>
+
+        <p class="page-subtitle">
+            Monitor complaints, track investigation progress,
+            and stay updated with cyber alerts.
+        </p>
+
+    </div>
+
+    <!-- DATE -->
+
+    <div class="date-box">
+
+        📅 2026 Cyber Monitoring Panel
+
+    </div>
+
+</div>
+
+<hr class="orange-line">
+
+<!-- STATS -->
+
+<div class="stats-row">
+
+    <!-- CARD -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            📄
+        </div>
+
+        <h1>
+            {{ total }}
+        </h1>
+
+        <p>
+            Total Complaints
+        </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            ⏳
+        </div>
+
+        <h1>
+            {{ pending }}
+        </h1>
+
+        <p>
+            Pending Cases
+        </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            🔍
+        </div>
+
+        <h1>
+            {{ investigation }}
+        </h1>
+
+        <p>
+            Under Investigation
+        </p>
+
+    </div>
+
+    <!-- CARD -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            ✅
+        </div>
+
+        <h1>
+            {{ resolved }}
+        </h1>
+
+        <p>
+            Resolved Cases
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ALERT -->
+
+<div class="alert-banner">
+
+    ⚠ Citizens are advised not to share OTPs,
+    banking passwords, or install unknown APK applications.
+
+</div>
+
+<!-- TABLE SECTION -->
+
+<div class="dashboard-table card glass">
+
+    <div class="table-header">
+
+        <h2>
+            Recent Complaints
+        </h2>
+
+    </div>
+
+    <table>
+
+        <tr>
+
+            <th>
+                Complaint ID
+            </th>
+
+            <th>
+                Category
+            </th>
+
+            <th>
+                Priority
+            </th>
+
+            <th>
+                Status
+            </th>
+
+        </tr>
+
+        {% for c in complaints %}
+
+        <tr>
+
+            <td>
+                {{ c.complaint_id }}
+            </td>
+
+            <td>
+                {{ c.category }}
+            </td>
+
+            <td>
+
+                {% if c.priority == 'High' %}
+
+                    🔴 High
+
+                {% elif c.priority == 'Medium' %}
+
+                    🟠 Medium
+
+                {% else %}
+
+                    🟢 Low
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if c.status == 'Pending' %}
+
+                    <span class="pending">
+                        {{ c.status }}
+                    </span>
+
+                {% elif c.status == 'Resolved' %}
+
+                    <span class="resolved">
+                        {{ c.status }}
+                    </span>
+
+                {% else %}
+
+                    <span class="investigation">
+                        {{ c.status }}
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

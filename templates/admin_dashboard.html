@@ -1,0 +1,261 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- HEADER -->
+
+<div class="dashboard-header">
+
+    <div>
+
+        <h1 class="page-title">
+            Admin Dashboard
+        </h1>
+
+        <p class="page-subtitle">
+            Manage cyber crime complaints, update statuses,
+            and monitor portal activities.
+        </p>
+
+    </div>
+
+    <div class="date-box">
+
+        🛡 Cyber Crime Monitoring Panel
+
+    </div>
+
+</div>
+
+<hr class="orange-line">
+
+<!-- TOTAL CASES -->
+
+<div class="stats-row">
+
+    <!-- TOTAL -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            📄
+        </div>
+
+        <h1>
+            {{ total }}
+        </h1>
+
+        <p>
+            Total Complaints
+        </p>
+
+    </div>
+
+    <!-- PENDING -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            ⏳
+        </div>
+
+        <h1>
+            {{ pending }}
+        </h1>
+
+        <p>
+            Pending Cases
+        </p>
+
+    </div>
+
+    <!-- INVESTIGATION -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            🔍
+        </div>
+
+        <h1>
+            {{ investigation }}
+        </h1>
+
+        <p>
+            Investigation
+        </p>
+
+    </div>
+
+    <!-- RESOLVED -->
+
+    <div class="modern-stat-card">
+
+        <div class="stat-icon">
+            ✅
+        </div>
+
+        <h1>
+            {{ resolved }}
+        </h1>
+
+        <p>
+            Resolved Cases
+        </p>
+
+    </div>
+
+</div>
+
+<!-- ALERT -->
+
+<div class="alert-banner">
+
+    ⚠ Admins should verify complaint evidence before updating investigation status.
+
+</div>
+
+<!-- TABLE -->
+
+<div class="card dashboard-table">
+
+    <div class="table-header">
+
+        <h2>
+            Complaint Management
+        </h2>
+
+    </div>
+
+    <table>
+
+        <tr>
+
+            <th>ID</th>
+            <th>User</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>Update</th>
+            <th>Delete</th>
+
+        </tr>
+
+        {% for c in complaints %}
+
+        <tr>
+
+            <td>
+                {{ c.complaint_id }}
+            </td>
+
+            <td>
+                {{ c.name }}
+            </td>
+
+            <td>
+                {{ c.category }}
+            </td>
+
+            <td>
+
+                {% if c.priority == 'High' %}
+
+                    🔴 High
+
+                {% elif c.priority == 'Medium' %}
+
+                    🟠 Medium
+
+                {% else %}
+
+                    🟢 Low
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {% if c.status == 'Pending' %}
+
+                    <span class="pending">
+                        Pending
+                    </span>
+
+                {% elif c.status == 'Resolved' %}
+
+                    <span class="resolved">
+                        Resolved
+                    </span>
+
+                {% else %}
+
+                    <span class="investigation">
+                        Investigation
+                    </span>
+
+                {% endif %}
+
+            </td>
+
+            <!-- UPDATE -->
+
+            <td>
+
+                <form
+                method="POST"
+                action="/update_status/{{ c.id }}"
+                class="status-form">
+
+                    <select name="status">
+
+                        <option>
+                            Pending
+                        </option>
+
+                        <option>
+                            Investigation
+                        </option>
+
+                        <option>
+                            Resolved
+                        </option>
+
+                    </select>
+
+                    <button
+                    type="submit"
+                    class="mini-btn">
+
+                        Update
+
+                    </button>
+
+                </form>
+
+            </td>
+
+            <!-- DELETE -->
+
+            <td>
+
+                <a
+                href="/delete/{{ c.id }}"
+                class="delete-btn">
+
+                    Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- TITLE -->
+
+<h1 class="page-title">
+    Track Complaint Status
+</h1>
+
+<p class="page-subtitle">
+    Monitor the latest progress and investigation status
+    of your reported cyber crime complaints.
+</p>
+
+<hr class="orange-line">
+
+<!-- COMPLAINTS -->
+
+<div class="track-grid">
+
+    {% for c in complaints %}
+
+    <div class="track-card">
+
+        <!-- TOP -->
+
+        <div class="track-top">
+
+            <h2>
+                {{ c.complaint_id }}
+            </h2>
+
+            <!-- STATUS -->
+
+            {% if c.status == 'Pending' %}
+
+                <span class="status pending-badge">
+
+                    Pending
+
+                </span>
+
+            {% elif c.status == 'Resolved' %}
+
+                <span class="status resolved-badge">
+
+                    Resolved
+
+                </span>
+
+            {% else %}
+
+                <span class="status investigation-badge">
+
+                    Investigation
+
+                </span>
+
+            {% endif %}
+
+        </div>
+
+        <!-- DETAILS -->
+
+        <div class="track-details">
+
+            <p>
+
+                <strong>
+                    Category:
+                </strong>
+
+                {{ c.category }}
+
+            </p>
+
+            <p>
+
+                <strong>
+                    Priority:
+                </strong>
+
+                {{ c.priority }}
+
+            </p>
+
+            <p>
+
+                <strong>
+                    Evidence:
+                </strong>
+
+                {{ c.evidence }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}
